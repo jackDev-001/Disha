@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GreenScape Gardens | Luxury Landscaping</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f8f9fa;
+color:#333;
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+width:100%;
+top:0;
+background:white;
+display:flex;
+justify-content:space-between;
+padding:18px 60px;
+box-shadow:0 2px 15px rgba(0,0,0,0.08);
+z-index:999;
+}
+
+nav h2{
+color:#1b4332;
+font-weight:800;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+position:relative;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+width:0%;
+height:2px;
+bottom:-5px;
+left:0;
+background:#2d6a4f;
+transition:.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6') center/cover fixed;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(to bottom,rgba(0,0,0,0.6),rgba(0,0,0,0.7));
+}
+
+.hero-content{
+position:relative;
+max-width:900px;
+animation:fadeUp 1.2s ease;
+}
+
+.hero h1{
+font-size:65px;
+margin-bottom:20px;
+font-weight:800;
+}
+
+.hero p{
+font-size:22px;
+margin-bottom:30px;
+opacity:0.9;
+}
+
+.btn{
+padding:14px 35px;
+border:none;
+color:white;
+border-radius:40px;
+margin:8px;
+cursor:pointer;
+font-weight:600;
+background:linear-gradient(45deg,#2d6a4f,#1b4332);
+transition:.4s;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* SECTION */
+.section{
+padding:120px 60px;
+max-width:1200px;
+margin:auto;
+}
+
+.section h2{
+text-align:center;
+margin-bottom:50px;
+font-size:40px;
+color:#1b4332;
+}
+
+/* ABOUT */
+.about{
+display:flex;
+align-items:center;
+gap:50px;
+}
+
+.about img{
+width:50%;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.about-text{
+flex:1;
+}
+
+.stats{
+display:flex;
+gap:40px;
+margin-top:30px;
+}
+
+.stats div{
+font-size:22px;
+font-weight:700;
+color:#2d6a4f;
+}
+
+/* SERVICES */
+.service-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:35px;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:25px;
+box-shadow:0 8px 30px rgba(0,0,0,0.07);
+transition:.4s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-12px);
+}
+
+.card h3{
+color:#2d6a4f;
+margin-bottom:15px;
+}
+
+/* GALLERY */
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.gallery-grid img{
+width:100%;
+border-radius:20px;
+transition:.5s;
+}
+
+.gallery-grid img:hover{
+transform:scale(1.1);
+}
+
+/* TESTIMONIALS */
+.testimonials{
+background:#1b4332;
+color:white;
+border-radius:30px;
+padding:100px 60px;
+}
+
+.testimonial-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.testimonial{
+background:rgba(255,255,255,0.1);
+padding:35px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+}
+
+/* CONTACT */
+.contact form{
+max-width:650px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.contact input,
+.contact textarea{
+padding:16px;
+border-radius:15px;
+border:1px solid #ddd;
+}
+
+/* FOOTER */
+footer{
+background:#1b4332;
+color:white;
+padding:40px;
+text-align:center;
+margin-top:100px;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:white;
+padding:15px 20px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px);} 
+to{opacity:1;transform:translateY(0);} 
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.about{
+flex-direction:column;
+}
+
+.about img{
+width:100%;
+}
+
+.service-grid,
+.gallery-grid,
+.testimonial-grid{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:42px;
+}
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<h2>GreenScape</h2>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Luxury Garden Transformations</h1>
+<p>We design premium outdoor spaces that inspire peace & elegance.</p>
+<button class="btn">Get Free Quote</button>
+<button class="btn">View Projects</button>
+</div>
+</section>
+
+<section class="section about" id="about">
+<img src="https://images.unsplash.com/photo-1597262975002-c5c3b14bbd62">
+<div class="about-text">
+<h2>About Our Company</h2>
+<p>With years of experience in landscaping & plant care, we transform ordinary spaces into extraordinary green environments.</p>
+<div class="stats">
+<div>10+ Years Experience</div>
+<div>500+ Projects</div>
+<div>100% Client Satisfaction</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="services">
+<h2>Premium Services</h2>
+<div class="service-grid">
+<div class="card"><h3>Luxury Landscaping</h3><p>Modern villa & commercial garden designs.</p></div>
+<div class="card"><h3>Garden Maintenance</h3><p>Expert plant care & irrigation systems.</p></div>
+<div class="card"><h3>Plant Supply</h3><p>Exotic indoor & outdoor plants.</p></div>
+</div>
+</section>
+
+<section class="section" id="gallery">
+<h2>Project Gallery</h2>
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+<img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735">
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156">
+</div>
+</section>
+
+<section class="testimonials">
+<h2 style="text-align:center; margin-bottom:60px;">Client Testimonials</h2>
+<div class="testimonial-grid">
+<div class="testimonial">Absolutely stunning transformation of our garden!</div>
+<div class="testimonial">Professional team and beautiful design work.</div>
+<div class="testimonial">Best landscaping service in the city.</div>
+</div>
+</section>
+
+<section class="section contact" id="contact">
+<h2>Contact Us</h2>
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Email Address">
+<textarea rows="5" placeholder="Your Message"></textarea>
+<button class="btn">Send Message</button>
+</form>
+</section>
+
+<footer>
+© 2026 GreenScape Gardens | Designed with Excellence
+</footer>
+
+<a href="#" class="whatsapp">WhatsApp Us</a>
+
+</body>
+</html>
